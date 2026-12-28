@@ -1,6 +1,6 @@
 variable "aws_region" {
   description = "AWS region to deploy Splunk instances"
-  default     = "ap-south-1" # Mumbai region
+  default     = "ap-southeast-2" # Sydney region
 }
 
 variable "key_name" {
