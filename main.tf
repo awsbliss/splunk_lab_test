@@ -50,7 +50,7 @@ resource "aws_security_group" "splunk_sg" {
 # 2. Splunk Indexer
 resource "aws_instance" "splunk_indexer" {
   ami                    = data.aws_ami.amazon_linux.id
-  instance_type          = "t3.large"
+  instance_type          = "t3.small"
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.splunk_sg.id]
 
@@ -70,7 +70,7 @@ resource "aws_instance" "splunk_indexer" {
 # 3. Splunk Search Head (Connects to Indexer)
 resource "aws_instance" "splunk_sh" {
   ami                    = data.aws_ami.amazon_linux.id
-  instance_type          = "t3.large"
+  instance_type          = "t3.small"
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.splunk_sg.id]
   depends_on             = [aws_instance.splunk_indexer]
